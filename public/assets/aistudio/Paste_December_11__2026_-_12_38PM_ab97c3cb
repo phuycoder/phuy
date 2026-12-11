@@ -1,0 +1,1160 @@
+XÂY DỰNG WEBSITE QUẢN LÝ LIÊN ĐỘI TRƯỜNG THCS HẬU GIANG
+
+Hãy xây dựng một website hoàn chỉnh có tên HỆ THỐNG QUẢN LÝ LIÊN ĐỘI TRƯỜNG THCS HẬU GIANG, phục vụ chuyển đổi số trong công tác Đội, quản lý thi đua, tổ chức hội thi, Đại hội Liên đội, quản lý đội viên và công bố thông tin.
+
+Website gồm hai khu vực riêng biệt:
+
+- Cổng thông tin điện tử công khai dành cho học sinh, giáo viên và khách truy cập.
+- Hệ thống quản lý nội bộ dành cho các tài khoản do Admin cấp.
+
+Tất cả chức năng phải hoạt động thực tế, không chỉ tạo giao diện minh họa.
+
+I. GIAO DIỆN WEBSITE
+
+- Thiết kế hiện đại, chuyên nghiệp, đẹp mắt, dễ sử dụng.
+- Giao diện 100% tiếng Việt.
+- Mang phong cách Đội TNTP Hồ Chí Minh.
+- Màu chủ đạo đỏ, trắng, vàng, kết hợp các màu nền nhẹ nhàng.
+- Sử dụng font chữ hỗ trợ tiếng Việt, rõ ràng.
+- Có Sidebar phân chia chức năng theo từng nhóm.
+- Có biểu tượng riêng cho từng chức năng.
+- Sidebar có thể thu gọn và mở rộng.
+- Dashboard có thẻ thống kê, biểu đồ và bảng dữ liệu.
+- Hỗ trợ giao diện sáng và tối.
+- Tương thích điện thoại, máy tính bảng và máy tính.
+- Có hiệu ứng chuyển trang nhẹ nhàng.
+- Có thông báo khi thao tác thành công hoặc thất bại.
+- Có hộp thoại xác nhận trước khi xóa dữ liệu.
+- Có thanh tìm kiếm và bộ lọc.
+- Admin có thể tùy chỉnh logo, banner, màu sắc, tên website và thông tin Liên đội.
+
+Không sử dụng hiệu ứng quá rườm rà hoặc làm chậm website.
+
+II. ĐĂNG NHẬP VÀ QUẢN LÝ TÀI KHOẢN
+
+Tạo tài khoản quản trị mặc định khi khởi tạo hệ thống:
+
+- Tên đăng nhập: admin
+- Mật khẩu: admin
+
+Đây là thông tin khởi tạo ban đầu. Bắt buộc đổi mật khẩu trong lần đăng nhập đầu tiên trước khi đưa website vào sử dụng công khai.
+
+Yêu cầu:
+
+- Không có chức năng đăng ký tài khoản.
+- Không đăng nhập bằng Google.
+- Chỉ đăng nhập bằng tên đăng nhập và mật khẩu.
+- Chỉ Admin được tạo và cấp tài khoản.
+- Không bắt buộc tài khoản phải có email.
+- Duy trì phiên đăng nhập.
+- Cho phép đổi mật khẩu cá nhân.
+- Cho phép đăng xuất.
+- Tài khoản bị khóa không thể đăng nhập hoặc tiếp tục sử dụng phiên đăng nhập cũ.
+
+Admin có thể:
+
+- Tạo tài khoản mới.
+- Tự đặt tên đăng nhập và mật khẩu.
+- Tạo tài khoản hàng loạt.
+- Nhập họ tên và chức vụ.
+- Gán Chi đội phụ trách.
+- Chỉnh sửa thông tin.
+- Phân quyền.
+- Cấp quyền kiêm nhiệm.
+- Tạo vai trò tùy chỉnh.
+- Đặt lại mật khẩu.
+- Khóa và mở khóa tài khoản.
+- Xóa tài khoản.
+- Xem lịch sử đăng nhập.
+- Thu hồi phiên đăng nhập.
+- Tìm kiếm và lọc tài khoản.
+
+III. PHÂN QUYỀN VÀ GIAO DIỆN THEO TÀI KHOẢN
+
+1. Admin/Tổng phụ trách Đội
+
+Toàn quyền sử dụng, quản lý và cấu hình hệ thống.
+
+2. Ban giám hiệu
+
+- Xem thống kê toàn Liên đội.
+- Xem kết quả thi đua.
+- Xem bảng xếp hạng.
+- Xem báo cáo công tác Đội.
+- Xem kết quả hội thi và phong trào.
+- Không được nhập, sửa hoặc xóa dữ liệu.
+
+3. Giáo viên chủ nhiệm
+
+Chỉ hiển thị:
+
+- Điểm thi đua của Chi đội mình.
+- Chi tiết điểm cộng, điểm trừ của Chi đội mình.
+- Bảng xếp hạng thi đua tuần.
+
+Không được ghi vi phạm, nhập điểm, sửa điểm hoặc sử dụng các chức năng quản trị khác.
+
+4. Chi đội trưởng
+
+Chỉ hiển thị:
+
+- Điểm thi đua của Chi đội mình.
+- Chi tiết điểm cộng, điểm trừ tập thể.
+- Bảng xếp hạng thi đua tuần.
+
+Không được chỉnh sửa dữ liệu hoặc xem hồ sơ vi phạm cá nhân của học sinh.
+
+5. Giám thị
+
+- Ghi nhận vi phạm cá nhân và tập thể.
+- Chọn Chi đội và đội viên vi phạm.
+- Xem nhật ký do mình ghi nhận.
+- Sử dụng các chức năng được Admin cấp quyền.
+
+6. Ban Chỉ huy Liên đội
+
+- Nhập điểm thi đua.
+- Chấm điểm sổ đầu bài.
+- Theo dõi kết quả thi đua.
+- Xem lịch trực.
+- Thực hiện nhiệm vụ được phân công.
+- Sử dụng các chức năng được Admin cấp quyền.
+
+7. Ban giám khảo
+
+- Xem hội thi được phân công.
+- Xem danh sách thí sinh.
+- Chấm điểm theo tiêu chí.
+- Nhập nhận xét.
+- Nộp bảng điểm.
+
+8. Ban tổ chức
+
+- Quản lý hội thi hoặc sự kiện được phân công.
+- Quản lý danh sách tham gia.
+- Điểm danh QR.
+- Theo dõi tiến độ tổ chức.
+
+Yêu cầu phân quyền bắt buộc
+
+- Mỗi tài khoản chỉ hiển thị các chức năng thuộc quyền hạn của mình.
+- Ẩn hoàn toàn những chức năng không liên quan khỏi Sidebar, Dashboard và menu.
+- Không hiển thị chức năng bị khóa hoặc làm mờ.
+- Không hiển thị các nút thêm, sửa, xóa đối với tài khoản chỉ có quyền xem.
+- Tự động điều chỉnh bố cục theo quyền tài khoản.
+- Admin có thể phân quyền xem, thêm, sửa, xóa, duyệt, nhập điểm, công bố và xuất dữ liệu.
+- Ngăn truy cập trái phép bằng URL trực tiếp, API và cơ sở dữ liệu.
+- Không chỉ phân quyền bằng cách ẩn giao diện.
+- Khi Admin thay đổi quyền, giao diện tài khoản phải cập nhật tương ứng.
+
+IV. CỔNG THÔNG TIN ĐIỆN TỬ CÔNG KHAI
+
+1. Trang chủ
+
+- Banner giới thiệu Liên đội THCS Hậu Giang.
+- Chủ điểm năm học.
+- Giới thiệu Liên đội.
+- Tin tức mới nhất.
+- Thông báo quan trọng.
+- Hoạt động nổi bật.
+- Lịch hoạt động sắp tới.
+- Kết quả thi đua tuần và tháng.
+- Chi đội tiêu biểu.
+- Thành tích Liên đội.
+- Thư viện hình ảnh.
+- Các hội thi đang diễn ra.
+- Liên kết đăng ký hoạt động.
+- Liên kết tra cứu kết quả.
+- Nút đăng nhập hệ thống.
+
+2. Trang tin tức
+
+- Tin hoạt động Liên đội.
+- Tin hoạt động Chi đội.
+- Tin phong trào.
+- Tin hội thi.
+- Tin tuyên dương.
+- Nhân vật lịch sử.
+- Ngày lễ lớn.
+- Chủ điểm tháng.
+- Gương người tốt, việc tốt.
+- Tìm kiếm và lọc bài viết.
+- Hiển thị bài viết liên quan.
+- Thống kê lượt xem.
+
+3. Trang thông báo
+
+- Thông báo hoạt động.
+- Thông báo hội thi.
+- Thông báo lịch tập huấn.
+- Thông báo kết quả.
+- Thông báo thay đổi lịch.
+- Đính kèm văn bản và tài liệu.
+- Ghim thông báo quan trọng.
+
+4. Trang lịch hoạt động
+
+- Hiển thị lịch theo ngày, tuần, tháng.
+- Lịch sinh hoạt Đội.
+- Lịch hội thi.
+- Lịch tập luyện.
+- Lịch họp.
+- Lịch tổ chức sự kiện.
+- Hiển thị thời gian, địa điểm và nội dung.
+
+5. Trang giới thiệu
+
+- Giới thiệu trường và Liên đội.
+- Lịch sử hình thành.
+- Thành tích qua các năm.
+- Giới thiệu Ban Chỉ huy Liên đội.
+- Giới thiệu các câu lạc bộ.
+- Thông tin liên hệ.
+- Hình ảnh hoạt động tiêu biểu.
+
+6. Trang thư viện
+
+- Thư viện hình ảnh.
+- Album hoạt động.
+- Video hoạt động.
+- Tài liệu sinh hoạt Đội.
+- Văn bản, kế hoạch.
+- Thể lệ hội thi.
+- Biểu mẫu tải xuống.
+
+V. BẢNG ĐIỀU KHIỂN ADMIN
+
+Hiển thị các thông tin:
+
+- Tổng số đội viên.
+- Tổng số Chi đội.
+- Tổng số tài khoản.
+- Số đội viên nam, nữ.
+- Tổng số vi phạm.
+- Tổng số việc tốt.
+- Tổng số phong trào.
+- Tổng số hội thi.
+- Tuần thi đua hiện tại.
+- Bảng xếp hạng thi đua.
+- Số hội thi đang diễn ra.
+- Hoạt động sắp tới.
+- Nhiệm vụ chưa hoàn thành.
+- Nội dung chờ duyệt.
+- Thông báo mới.
+- Biểu đồ thi đua.
+- Biểu đồ vi phạm.
+- Biểu đồ tham gia phong trào.
+- Các nút truy cập nhanh.
+
+VI. QUẢN LÝ NĂM HỌC VÀ CHI ĐỘI
+
+1. Năm học
+
+- Thêm, sửa, lưu trữ năm học.
+- Chọn năm học hiện hành.
+- Cài đặt ngày khai giảng và bế giảng.
+- Cài đặt chủ điểm năm học.
+- Quản lý học kỳ.
+- Tự tạo danh sách tuần học.
+- Đánh dấu tuần nghỉ lễ hoặc không thi đua.
+- Chuyển đổi giữa các năm học.
+- Giữ nguyên dữ liệu năm học cũ.
+
+2. Chi đội
+
+- Thêm, sửa, xóa hoặc lưu trữ Chi đội.
+- Quản lý khối 6, 7, 8, 9.
+- Gán giáo viên chủ nhiệm.
+- Gán Chi đội trưởng.
+- Quản lý sĩ số.
+- Phân nhóm thi đua.
+- Quản lý lớp đại trà, tăng cường.
+- Thống kê số đội viên từng Chi đội.
+- Chuyển đội viên lên lớp mới khi kết thúc năm học.
+
+VII. QUẢN LÝ ĐỘI VIÊN
+
+- Thêm, sửa, xóa đội viên.
+- Quản lý mã học sinh.
+- Họ và tên.
+- Ngày sinh.
+- Giới tính.
+- Chi đội.
+- Khối lớp.
+- Chức vụ.
+- Ngày kết nạp Đội.
+- Trạng thái sinh hoạt Đội.
+- Nhập danh sách từ Excel.
+- Tải file Excel mẫu.
+- Xuất danh sách Excel.
+- Phát hiện dữ liệu trùng lặp.
+- Tìm kiếm và lọc đội viên.
+- Chuyển đội viên giữa các Chi đội.
+- Quản lý đội viên chuyển đến, chuyển đi.
+- Quản lý đội viên đã tốt nghiệp.
+- Quản lý kết nạp và trưởng thành Đội.
+- Xem lịch sử tham gia hoạt động.
+- Xem lịch sử thành tích.
+- Xem kết quả rèn luyện.
+- Xem kết quả kiểm tra chuyên hiệu.
+- Quản lý thẻ đội viên điện tử và mã QR nội bộ.
+
+VIII. QUẢN LÝ VI PHẠM VÀ NỀ NẾP
+
+1. Ghi nhận vi phạm
+
+- Ghi vi phạm cá nhân.
+- Ghi vi phạm tập thể.
+- Chọn ngày và tuần.
+- Chọn Chi đội.
+- Chọn đội viên.
+- Chọn loại vi phạm.
+- Nhập số lần vi phạm.
+- Tự động áp dụng điểm trừ.
+- Nhập ghi chú.
+- Đính kèm minh chứng nếu cần.
+- Lưu người ghi nhận và thời gian.
+- Phát hiện bản ghi trùng lặp.
+- Cho phép người có quyền sửa hoặc hủy bản ghi sai.
+
+2. Nhật ký vi phạm
+
+- Xem lịch sử ghi nhận.
+- Tìm kiếm theo tên, mã học sinh.
+- Lọc theo Chi đội.
+- Lọc theo loại vi phạm.
+- Lọc theo tuần và tháng.
+- Lọc theo người ghi nhận.
+- Thống kê vi phạm cá nhân, tập thể.
+- Xuất Excel.
+
+3. Cấu hình vi phạm
+
+Admin có thể tự tạo:
+
+- Tên vi phạm.
+- Mã vi phạm.
+- Nhóm vi phạm.
+- Điểm trừ.
+- Đối tượng áp dụng.
+- Trạng thái sử dụng.
+
+IX. QUẢN LÝ THI ĐUA
+
+1. Chấm điểm thi đua
+
+- Chọn tuần thi đua.
+- Nhập điểm từng Chi đội.
+- Chấm điểm sổ đầu bài.
+- Nhập tổng số tiết học.
+- Nhập số tiết và điểm từ Excel.
+- Ghi nhận điểm cộng.
+- Ghi nhận điểm trừ.
+- Cộng điểm phong trào.
+- Cộng điểm việc tốt.
+- Tự động lấy điểm từ nhật ký vi phạm.
+- Tự động tính tổng điểm.
+- Hỗ trợ công thức tính điểm trung bình.
+- Cấu hình công thức theo từng nhóm thi đua.
+- Xếp hạng tự động.
+- Xếp loại tự động.
+- Cấu hình số lượng cờ thi đua.
+- Đánh dấu Chi đội đạt cờ thi đua.
+- Phát hiện Chi đội chưa nhập điểm.
+- Kiểm tra dữ liệu trước khi chốt.
+- Chốt tuần thi đua.
+- Khóa chỉnh sửa tuần đã chốt.
+- Admin có thể mở lại tuần để sửa sai, bắt buộc nhập lý do.
+- Lưu lịch sử thay đổi.
+- Xuất bảng điểm Excel.
+
+2. Xếp loại thi đua
+
+Cho phép Admin tự thiết lập ngưỡng xếp loại, mặc định:
+
+- Xuất sắc: từ 9 điểm.
+- Tốt: từ 7 điểm.
+- Đạt: từ 5 điểm.
+- Chưa đạt: dưới 5 điểm.
+
+3. Tổng hợp thi đua
+
+- Tổng hợp điểm theo tuần.
+- Tổng hợp điểm theo tháng.
+- Tổng hợp điểm học kỳ.
+- Tổng hợp điểm năm học.
+- Xếp hạng toàn trường.
+- Xếp hạng từng khối.
+- Xếp hạng từng nhóm thi đua.
+- Thống kê số lần đạt cờ.
+- So sánh thứ hạng giữa các tuần.
+- Biểu đồ tiến bộ của Chi đội.
+- Cho phép Admin thiết lập cách tính điểm tháng.
+- Không tính trùng các bản ghi điểm.
+
+4. Công bố kết quả thi đua
+
+Tạo chuyên mục công khai trên website:
+
+- Bảng xếp hạng thi đua tuần.
+- Bảng xếp hạng thi đua tháng.
+- Bảng xếp hạng học kỳ.
+- Bảng xếp hạng năm học.
+- Hiển thị tên Chi đội, điểm, thứ hạng, xếp loại.
+- Hiển thị Chi đội đạt cờ thi đua.
+- Hiển thị sự tăng giảm thứ hạng.
+- Vinh danh Chi đội đứng đầu.
+- Chọn năm học, tuần, tháng và khối để xem.
+
+Admin có thể:
+
+- Xem trước kết quả.
+- Lưu bản nháp.
+- Công bố ngay.
+- Hẹn giờ công bố.
+- Thu hồi kết quả.
+- Công bố lại sau khi chỉnh sửa.
+
+Chỉ công khai kết quả tập thể, không công khai vi phạm cá nhân học sinh.
+
+X. GHI NHẬN VIỆC TỐT VÀ PHONG TRÀO
+
+- Tạo danh mục việc tốt.
+- Cấu hình điểm cộng.
+- Ghi nhận việc tốt cá nhân và tập thể.
+- Tạo phong trào mới.
+- Quản lý thời gian bắt đầu, kết thúc.
+- Đăng ký tham gia phong trào.
+- Nhập kết quả thực hiện.
+- Đính kèm minh chứng.
+- Xét duyệt kết quả.
+- Thống kê từng Chi đội.
+- Tự động cộng điểm thi đua theo cấu hình.
+- Tổng hợp kết quả toàn trường.
+- Quản lý chỉ tiêu phong trào.
+
+Hỗ trợ quản lý các phong trào như Kế hoạch nhỏ, Nghìn việc tốt, Nuôi heo đất, Đền ơn đáp nghĩa và các phong trào do Admin tự tạo.
+
+XI. CHƯƠNG TRÌNH RÈN LUYỆN ĐỘI VIÊN
+
+- Quản lý chương trình rèn luyện.
+- Tạo danh mục chuyên hiệu.
+- Thiết lập tiêu chí hoàn thành.
+- Quản lý kết quả kiểm tra chuyên hiệu.
+- Ghi nhận việc tốt.
+- Ghi nhận tham gia phong trào.
+- Tổng hợp thành tích.
+- Theo dõi tiến độ rèn luyện.
+- Xét công nhận hoàn thành.
+- Thống kê tỷ lệ hoàn thành.
+- Xuất báo cáo Excel.
+
+XII. QUẢN LÝ HỘI THI VÀ CUỘC THI
+
+Cho phép Admin tạo không giới hạn loại hội thi theo nhu cầu.
+
+1. Tạo hội thi
+
+- Tên hội thi.
+- Ảnh đại diện.
+- Nội dung giới thiệu.
+- Thể lệ.
+- Đối tượng tham gia.
+- Thời gian.
+- Địa điểm.
+- Hình thức cá nhân hoặc tập thể.
+- Số lượng thí sinh.
+- Danh sách các vòng thi.
+- Trạng thái hội thi.
+- Thời gian mở và đóng đăng ký.
+
+Có thể tổ chức các hội thi như:
+
+- Chỉ huy Đội giỏi.
+- Nghi thức Đội.
+- Trống, kèn.
+- Rung chuông vàng.
+- Văn nghệ.
+- Flashmob.
+- Hội thao.
+- Kiến thức lịch sử.
+- Kiểm tra chuyên hiệu.
+- Các hội thi tùy chỉnh.
+
+2. Quản lý thí sinh
+
+- Thêm thí sinh thủ công.
+- Chọn từ danh sách đội viên.
+- Nhập danh sách Excel.
+- Đăng ký dự thi trực tuyến.
+- Duyệt đăng ký.
+- Chỉnh sửa thông tin thí sinh.
+- Xóa thí sinh hoặc đội thi.
+- Cấp số báo danh.
+- Tạo mã dự thi.
+- Tạo mã QR riêng.
+- Phân chia bảng thi.
+- Phân chia phòng thi.
+- In danh sách.
+- In thẻ dự thi.
+- Xuất Excel.
+
+3. Điểm danh hội thi bằng mã QR
+
+Mỗi hội thi có hệ thống điểm danh riêng.
+
+- Tạo mã QR riêng cho từng thí sinh.
+- Tạo QR hàng loạt.
+- In thẻ dự thi có mã QR trên giấy A4.
+- Tải mã QR dưới dạng ảnh.
+- Quét bằng camera điện thoại.
+- Hỗ trợ máy quét QR.
+- Điểm danh thủ công khi không quét được.
+- Điểm danh theo từng vòng thi hoặc buổi thi.
+- Hiển thị họ tên, số báo danh và trạng thái sau khi quét.
+- Ghi nhận thời gian điểm danh.
+- Ngăn điểm danh trùng lặp.
+- Thống kê có mặt, vắng mặt, đi trễ.
+- Cho phép hủy hoặc sửa điểm danh khi có sai sót.
+- Cho phép xóa thí sinh và vô hiệu hóa mã QR tương ứng.
+- Hiển thị kết quả điểm danh theo thời gian thực.
+- Xuất danh sách điểm danh Excel.
+
+4. Ban giám khảo và chấm điểm
+
+- Tạo tài khoản ban giám khảo.
+- Phân công hội thi.
+- Phân công phần thi.
+- Tạo tiêu chí chấm điểm.
+- Cài đặt thang điểm và trọng số.
+- Nhập điểm từng tiêu chí.
+- Nhập nhận xét.
+- Lưu điểm nháp.
+- Nộp bảng điểm.
+- Khóa điểm sau khi nộp.
+- Tổng hợp điểm nhiều giám khảo.
+- Cấu hình cách tính tổng hoặc trung bình.
+- Tự động xếp hạng.
+- Quản lý trường hợp đồng điểm.
+- Admin duyệt kết quả.
+- Xuất bảng điểm Excel.
+
+XIII. CÔNG BỐ ĐIỂM THI VÀ KẾT QUẢ HỘI THI
+
+Tạo chuyên mục công bố kết quả và tra cứu trực tuyến.
+
+- Admin tạo đợt công bố điểm.
+- Nhập điểm thủ công.
+- Nhập điểm từ Excel.
+- Tự tạo cột điểm.
+- Tính tổng điểm.
+- Xếp hạng.
+- Xếp loại.
+- Xét giải thưởng.
+- Công bố kết quả cá nhân hoặc tập thể.
+- Hẹn giờ công bố điểm.
+- Mở và đóng tra cứu.
+- Chỉnh sửa hoặc thu hồi kết quả.
+- Quản lý điểm phúc khảo.
+- Xuất bảng điểm.
+- Công bố danh sách đạt giải được phép công khai.
+
+Người dự thi có thể:
+
+- Chọn hội thi.
+- Nhập số báo danh và mã tra cứu riêng.
+- Xem điểm từng phần thi.
+- Xem tổng điểm.
+- Xem kết quả đạt hoặc không đạt.
+- Xem giải thưởng.
+- Xem thông báo liên quan.
+
+Không cho phép tra cứu toàn bộ điểm cá nhân chỉ bằng họ tên hoặc ngày sinh.
+
+XIV. QUẢN LÝ ĐẠI HỘI LIÊN ĐỘI
+
+Cho phép tạo nhiều kỳ Đại hội theo từng nhiệm kỳ.
+
+1. Thông tin Đại hội
+
+- Tên Đại hội.
+- Nhiệm kỳ.
+- Thời gian.
+- Địa điểm.
+- Chủ đề.
+- Logo, banner.
+- Chương trình Đại hội.
+- Văn kiện.
+- Kịch bản.
+- Danh sách Ban tổ chức.
+
+2. Quản lý đại biểu và thành viên
+
+- Thêm đại biểu thủ công.
+- Chọn đại biểu từ danh sách đội viên.
+- Nhập đại biểu hàng loạt từ Excel.
+- Quản lý khách mời.
+- Phân loại đại biểu chính thức, khách mời, Ban tổ chức.
+- Chỉnh sửa thông tin thành viên.
+- Xóa từng thành viên.
+- Chọn và xóa nhiều thành viên cùng lúc.
+- Tìm kiếm và lọc thành viên.
+- Kiểm tra thành viên trùng lặp.
+- Cấp mã đại biểu.
+- Tạo mã QR riêng.
+- Tạo lại mã QR khi cần.
+- Tải xuống mã QR.
+- In thẻ đại biểu hàng loạt khổ A4.
+- Xuất danh sách Excel.
+
+Khi xóa thành viên, mã QR cũ phải mất hiệu lực ngay. Nếu thành viên đã được điểm danh, phải cập nhật lại thống kê chính xác và lưu lịch sử thao tác. Không được để thành viên đã xóa vẫn xuất hiện hoặc tiếp tục sử dụng mã QR.
+
+3. Điểm danh Đại hội
+
+- Quét mã QR bằng camera điện thoại.
+- Điểm danh bằng máy quét QR.
+- Điểm danh thủ công.
+- Điểm danh theo buổi.
+- Kiểm tra mã QR hợp lệ.
+- Phát hiện quét trùng.
+- Hiển thị thông tin đại biểu sau khi quét.
+- Ghi nhận thời gian có mặt.
+- Cho phép hủy điểm danh.
+- Cho phép sửa trạng thái điểm danh.
+- Thống kê tổng số đại biểu.
+- Thống kê đại biểu đã đến.
+- Thống kê đại biểu chưa đến.
+- Thống kê theo Chi đội.
+- Trình chiếu số liệu theo thời gian thực tại hội trường.
+- Có chế độ trình chiếu toàn màn hình.
+- Xuất báo cáo điểm danh.
+
+4. Lời chúc Đại hội
+
+- Tạo trang gửi lời chúc.
+- Tạo mã QR dẫn đến trang gửi lời chúc.
+- Tiếp nhận lời chúc trực tuyến.
+- Quản lý danh sách lời chúc.
+- Duyệt hoặc từ chối.
+- Chỉnh sửa và xóa lời chúc.
+- Trình chiếu lời chúc đã duyệt.
+- Tải lời chúc dưới dạng ảnh.
+- Xuất danh sách lời chúc.
+
+5. Văn kiện và kết quả Đại hội
+
+- Quản lý chương trình Đại hội.
+- Quản lý báo cáo tổng kết.
+- Quản lý phương hướng nhiệm kỳ mới.
+- Quản lý danh sách ứng cử, đề cử.
+- Quản lý kết quả bầu cử đã được xác nhận.
+- Lưu nghị quyết Đại hội.
+- Lưu biên bản.
+- Lưu danh sách Ban Chỉ huy nhiệm kỳ mới.
+- Lưu trữ hồ sơ Đại hội theo nhiệm kỳ.
+
+XV. CÔNG CỤ BỐC THĂM VÀ TỔ CHỨC HỘI THI
+
+- Bốc thăm ngẫu nhiên.
+- Bốc thăm số báo danh.
+- Bốc thăm thứ tự thi.
+- Bốc thăm thứ tự biểu diễn văn nghệ.
+- Bốc thăm Flashmob.
+- Chia bảng thi đấu.
+- Ghép cặp thi đấu bóng đá.
+- Tạo sơ đồ thi đấu loại trực tiếp.
+- Hỗ trợ số lượng đội chẵn và lẻ.
+- Tạo vòng loại khi cần.
+- Vòng quay ngẫu nhiên.
+- Đồng hồ đếm ngược.
+- Bảng điểm trực tiếp.
+- Màn hình điều khiển dành cho Ban tổ chức.
+- Màn hình trình chiếu dành cho khán giả.
+- Lưu kết quả bốc thăm.
+- Xuất kết quả Excel.
+
+XVI. BÀI KIỂM TRA TRỰC TUYẾN
+
+- Tạo bài kiểm tra.
+- Tạo bài kiểm tra kiến thức Đội.
+- Tạo bài kiểm tra chuyên hiệu.
+- Tạo ngân hàng câu hỏi.
+- Phân loại câu hỏi theo chủ đề.
+- Nhập câu hỏi từ Excel.
+- Tạo câu hỏi trắc nghiệm.
+- Tạo câu hỏi đúng sai.
+- Tạo câu hỏi tự luận.
+- Cài đặt đáp án và điểm số.
+- Tạo mã bài kiểm tra.
+- Cài đặt thời gian làm bài.
+- Cài đặt thời gian mở và đóng.
+- Giới hạn số lần làm bài.
+- Trộn câu hỏi và đáp án.
+- Tự động chấm điểm trắc nghiệm.
+- Chấm điểm tự luận thủ công.
+- Thống kê lượt nộp bài.
+- Xem lịch sử bài làm.
+- Công bố kết quả.
+- Xuất Excel.
+- Đồng bộ kết quả với hồ sơ rèn luyện.
+
+XVII. KHẢO SÁT VÀ BIỂU MẪU ĐĂNG KÝ
+
+Xây dựng trình tạo biểu mẫu dùng chung tương tự Google Forms.
+
+- Tạo, sửa, sao chép, xóa biểu mẫu.
+- Tạo khảo sát.
+- Tạo biểu mẫu đăng ký hội thi.
+- Tạo biểu mẫu đăng ký hoạt động.
+- Tạo biểu mẫu đăng ký câu lạc bộ.
+- Tạo biểu mẫu đăng ký văn nghệ.
+- Tạo biểu mẫu lấy ý kiến.
+- Hỗ trợ văn bản ngắn, văn bản dài, trắc nghiệm, hộp kiểm, danh sách lựa chọn.
+- Đặt câu hỏi bắt buộc.
+- Cài đặt thời gian mở và đóng.
+- Giới hạn đối tượng theo khối hoặc Chi đội.
+- Cho phép khảo sát ẩn danh.
+- Giới hạn lượt trả lời bằng cơ chế xác thực phù hợp.
+- Tạo liên kết chia sẻ.
+- Tạo mã QR biểu mẫu.
+- Xem kết quả trực tiếp.
+- Thống kê bằng biểu đồ.
+- Duyệt danh sách đăng ký.
+- Xuất kết quả Excel.
+
+XVIII. QUẢN LÝ SỰ KIỆN VÀ HOẠT ĐỘNG
+
+- Tạo sự kiện.
+- Tạo lịch hoạt động.
+- Nhập tên, nội dung, thời gian, địa điểm.
+- Quản lý người phụ trách.
+- Giới hạn số lượng tham gia.
+- Đăng ký trực tuyến.
+- Duyệt danh sách.
+- Thêm, sửa, xóa người tham gia.
+- Tạo mã QR cho người tham gia.
+- Điểm danh QR theo sự kiện.
+- Điểm danh thủ công.
+- Thống kê có mặt, vắng mặt.
+- Phân công nhiệm vụ.
+- Quản lý tiến độ chuẩn bị.
+- Đăng tải hình ảnh minh chứng.
+- Tổng kết sự kiện.
+- Xuất báo cáo.
+
+Tái sử dụng hệ thống điểm danh QR của Đại hội và hội thi để tránh tạo mã nguồn trùng lặp.
+
+XIX. QUẢN LÝ BAN CHỈ HUY VÀ CÂU LẠC BỘ
+
+1. Ban Chỉ huy Liên đội
+
+- Quản lý danh sách thành viên.
+- Quản lý chức vụ.
+- Liên đội trưởng.
+- Liên đội phó.
+- Ủy viên Ban Chỉ huy.
+- Quản lý nhiệm kỳ.
+- Phân công nhiệm vụ.
+- Quản lý lịch họp.
+- Quản lý lịch trực.
+- Theo dõi tiến độ công việc.
+- Quản lý thành tích.
+
+2. Ban Chỉ huy Chi đội
+
+- Quản lý Chi đội trưởng.
+- Quản lý Chi đội phó.
+- Quản lý ủy viên.
+- Lưu lịch sử chức vụ.
+- Quản lý danh sách theo năm học.
+
+3. Câu lạc bộ
+
+Admin có thể tự tạo các câu lạc bộ như:
+
+- Câu lạc bộ Chỉ huy Đội.
+- Câu lạc bộ Trống Kèn.
+- Câu lạc bộ Sử học.
+- Câu lạc bộ Nhiếp ảnh.
+- Đội Nghi lễ.
+- Đội Sao đỏ.
+- Các câu lạc bộ khác.
+
+Chức năng:
+
+- Quản lý ban chủ nhiệm.
+- Thêm, sửa, xóa thành viên.
+- Tuyển chọn thành viên.
+- Quản lý lịch sinh hoạt.
+- Điểm danh thủ công và QR.
+- Đăng tải tài liệu.
+- Giao nhiệm vụ.
+- Theo dõi tiến độ học tập.
+- Tổ chức kiểm tra.
+- Nhập kết quả.
+- Đánh giá thành viên.
+- Quản lý thành tích.
+
+XX. QUẢN LÝ LỊCH TRỰC VÀ NHIỆM VỤ
+
+- Tạo lịch trực theo ngày, tuần.
+- Phân công trực thi đua.
+- Phân công trực Sao đỏ.
+- Phân công khu vực trực.
+- Phân công Chi đội được kiểm tra.
+- Thay đổi người trực.
+- Tạo nhiệm vụ.
+- Giao nhiệm vụ cho tài khoản hoặc nhóm.
+- Cài đặt thời hạn hoàn thành.
+- Đính kèm tài liệu.
+- Nộp minh chứng hoàn thành.
+- Theo dõi tiến độ.
+- Duyệt kết quả.
+- Yêu cầu chỉnh sửa.
+- Nhắc việc sắp đến hạn.
+- Thống kê nhiệm vụ quá hạn.
+
+XXI. QUẢN LÝ KẾ HOẠCH VÀ BÁO CÁO
+
+- Kế hoạch năm học.
+- Kế hoạch học kỳ.
+- Kế hoạch tháng.
+- Kế hoạch tuần.
+- Kế hoạch từng hoạt động.
+- Quản lý chỉ tiêu công tác Đội.
+- Theo dõi tỷ lệ hoàn thành chỉ tiêu.
+- Tạo đợt thu báo cáo.
+- Tạo mẫu báo cáo.
+- Cài đặt thời hạn nộp.
+- Theo dõi báo cáo đã nộp và chưa nộp.
+- Đính kèm minh chứng.
+- Duyệt báo cáo.
+- Tổng hợp báo cáo toàn Liên đội.
+- Xuất Excel và PDF.
+
+XXII. QUẢN LÝ TÀI LIỆU VÀ HỒ SƠ
+
+- Quản lý tài liệu sinh hoạt Đội.
+- Tài liệu Nghi thức Đội.
+- Tài liệu Chỉ huy Đội.
+- Tài liệu Trống Kèn.
+- Tài liệu lịch sử.
+- Tài liệu kỹ năng.
+- Tài liệu hội thi.
+- Quản lý sổ Liên đội.
+- Quản lý sổ Chi đội.
+- Quản lý biên bản họp.
+- Quản lý nghị quyết.
+- Quản lý kế hoạch.
+- Quản lý văn bản.
+- Tạo thư mục.
+- Phân loại tài liệu.
+- Tải lên Word, PDF, Excel, PowerPoint.
+- Xem và tải xuống.
+- Chỉnh sửa thông tin.
+- Xóa tài liệu.
+- Phân quyền truy cập.
+- Chọn tài liệu công khai hoặc nội bộ.
+
+XXIII. QUẢN LÝ THÀNH TÍCH VÀ KHEN THƯỞNG
+
+- Ghi nhận thành tích cá nhân.
+- Ghi nhận thành tích tập thể.
+- Quản lý thành tích hội thi.
+- Quản lý danh hiệu Cháu ngoan Bác Hồ.
+- Quản lý danh hiệu Chi đội 3 tốt.
+- Đề xuất khen thưởng.
+- Xét duyệt danh sách.
+- Tổng hợp thành tích năm học.
+- Công bố gương tiêu biểu được phép công khai.
+- Tạo mẫu giấy chứng nhận.
+- Tạo mẫu giấy khen.
+- Tự động điền thông tin.
+- Cấp giấy chứng nhận hàng loạt.
+- Tạo mã xác thực.
+- Xác minh giấy chứng nhận bằng QR.
+- Tải giấy chứng nhận PDF.
+- Thu hồi giấy chứng nhận.
+
+XXIV. QUẢN LÝ TIN TỨC VÀ NỘI DUNG WEBSITE
+
+Admin có toàn quyền:
+
+- Tạo, sửa, xóa bài viết.
+- Tạo chuyên mục.
+- Tạo chuyên trang.
+- Nhập tiêu đề.
+- Nhập nội dung.
+- Đăng ảnh đại diện.
+- Đăng video.
+- Lưu bản nháp.
+- Xem trước bài viết.
+- Đăng bài.
+- Hẹn giờ đăng.
+- Ghim bài viết.
+- Ẩn bài viết.
+- Thu hồi bài viết.
+- Quản lý tác giả.
+- Quản lý album ảnh.
+- Quản lý banner.
+- Quản lý slideshow.
+- Quản lý menu.
+- Quản lý liên kết nhanh.
+- Thay đổi thông tin liên hệ.
+- Sắp xếp các chuyên mục trang chủ.
+- Bật hoặc tắt nội dung công khai.
+
+XXV. TRUNG TÂM CÔNG BỐ THÔNG TIN
+
+Tạo một trang quản trị tập trung để Admin quản lý tất cả nội dung được công bố lên website:
+
+- Kết quả thi đua tuần.
+- Kết quả thi đua tháng.
+- Kết quả thi đua học kỳ.
+- Kết quả hội thi.
+- Điểm thi.
+- Kết quả tuyển chọn.
+- Danh sách khen thưởng.
+- Tin tức.
+- Thông báo.
+- Văn bản.
+- Lịch hoạt động.
+
+Hỗ trợ các trạng thái:
+
+- Bản nháp.
+- Chờ duyệt.
+- Đã duyệt.
+- Đã lên lịch.
+- Đã công bố.
+- Đã thu hồi.
+
+Cho phép Admin xem trước, công bố ngay, hẹn giờ, chỉnh sửa và thu hồi nội dung.
+
+XXVI. TRUNG TÂM THÔNG BÁO NỘI BỘ
+
+- Gửi thông báo toàn hệ thống.
+- Gửi theo vai trò.
+- Gửi theo khối.
+- Gửi theo Chi đội.
+- Gửi đến tài khoản cụ thể.
+- Đính kèm tài liệu.
+- Đặt lịch gửi.
+- Đánh dấu thông báo quan trọng.
+- Thống kê đã đọc, chưa đọc.
+- Thông báo khi có kết quả thi đua mới.
+- Thông báo khi có nhiệm vụ mới.
+- Thông báo khi có lịch hoạt động.
+- Nhắc việc sắp đến hạn.
+
+XXVII. QUẢN LÝ CƠ SỞ VẬT CHẤT
+
+- Quản lý trống, kèn.
+- Quản lý cờ Đội.
+- Quản lý đồng phục nghi lễ.
+- Quản lý thiết bị âm thanh.
+- Quản lý dụng cụ sinh hoạt.
+- Quản lý số lượng.
+- Quản lý tình trạng thiết bị.
+- Quản lý mượn, trả.
+- Theo dõi người phụ trách.
+- Lưu lịch sử bàn giao.
+- Thống kê thiết bị hư hỏng.
+- Xuất danh sách Excel.
+
+XXVIII. QUẢN LÝ KINH PHÍ HOẠT ĐỘNG
+
+- Ghi nhận khoản thu.
+- Ghi nhận khoản chi.
+- Phân loại khoản thu, chi.
+- Quản lý kinh phí từng hoạt động.
+- Đính kèm chứng từ.
+- Theo dõi số dư.
+- Duyệt khoản thu, chi.
+- Báo cáo theo tháng và năm học.
+- Xuất Excel.
+- Chỉ tài khoản được cấp quyền mới được truy cập.
+
+Không tích hợp thanh toán trực tuyến.
+
+XXIX. HỘP THƯ GÓP Ý
+
+- Tiếp nhận ý kiến học sinh.
+- Tiếp nhận đề xuất hoạt động.
+- Cho phép góp ý ẩn danh.
+- Phân loại nội dung.
+- Chuyển góp ý cho người phụ trách.
+- Phản hồi góp ý.
+- Theo dõi tình trạng xử lý.
+- Thống kê kết quả.
+- Bảo mật thông tin người gửi.
+- Không công khai nội dung nhạy cảm.
+
+XXX. THỐNG KÊ VÀ XUẤT BÁO CÁO
+
+- Báo cáo thi đua tuần.
+- Báo cáo thi đua tháng.
+- Báo cáo học kỳ.
+- Báo cáo năm học.
+- Báo cáo vi phạm.
+- Báo cáo việc tốt.
+- Báo cáo phong trào.
+- Báo cáo hội thi.
+- Báo cáo điểm danh.
+- Báo cáo Đại hội.
+- Báo cáo rèn luyện.
+- Báo cáo thành tích.
+- Báo cáo hoạt động câu lạc bộ.
+- Báo cáo công tác Đội.
+- Biểu đồ thống kê.
+- Chọn khoảng thời gian.
+- Lọc theo Chi đội và khối.
+- Xuất Excel.
+- Xuất PDF.
+- In trực tiếp.
+
+XXXI. CẤU HÌNH HỆ THỐNG
+
+Admin có thể:
+
+- Thay đổi tên website.
+- Thay đổi tên Liên đội.
+- Thay đổi logo.
+- Thay đổi màu chủ đạo.
+- Thay đổi banner.
+- Cài đặt chủ điểm năm học.
+- Cấu hình năm học.
+- Cấu hình tuần thi đua.
+- Cấu hình điểm cộng, điểm trừ.
+- Cấu hình công thức tính điểm.
+- Cấu hình nhóm thi đua.
+- Cấu hình số cờ thi đua.
+- Cấu hình ngưỡng xếp loại.
+- Cấu hình vai trò.
+- Cấu hình quyền hạn.
+- Bật hoặc tắt từng module.
+- Cài đặt chế độ bảo trì.
+- Cấu hình nội dung công khai.
+
+XXXII. SAO LƯU, KHÔI PHỤC VÀ NHẬT KÝ
+
+- Sao lưu dữ liệu.
+- Tải xuống bản sao lưu.
+- Khôi phục dữ liệu.
+- Xác nhận trước khi khôi phục.
+- Thùng rác dữ liệu đã xóa nếu phù hợp.
+- Khôi phục bản ghi đã xóa.
+- Nhật ký đăng nhập.
+- Nhật ký thêm dữ liệu.
+- Nhật ký sửa dữ liệu.
+- Nhật ký xóa dữ liệu.
+- Nhật ký thay đổi quyền.
+- Nhật ký điều chỉnh điểm.
+- Nhật ký công bố kết quả.
+- Lưu người thực hiện và thời gian.
+
+XXXIII. CÔNG NGHỆ VÀ CƠ SỞ DỮ LIỆU
+
+Ưu tiên sử dụng:
+
+- ReactJS.
+- TypeScript.
+- Tailwind CSS.
+- Supabase Database.
+- Supabase Auth.
+- Supabase Storage.
+- Supabase Realtime khi cần.
+- Netlify Functions cho các nghiệp vụ backend cần thiết.
+- Triển khai tương thích Netlify.
+- Hỗ trợ PWA để cài đặt website trên điện thoại.
+
+Yêu cầu:
+
+- Sử dụng cơ sở dữ liệu trực tuyến thực tế.
+- Tất cả module phải liên kết với nhau.
+- Không dùng localStorage làm cơ sở dữ liệu chính.
+- Không tự động xóa dữ liệu khi tải lại trang.
+- Không mất dữ liệu khi cập nhật website.
+- Sử dụng database migrations.
+- Có khóa chính, khóa ngoại và ràng buộc dữ liệu.
+- Sử dụng Row Level Security để phân quyền.
+- Tạo tài khoản và đặt lại mật khẩu thông qua backend an toàn.
+- Không lưu mật khẩu dạng văn bản thuần.
+- Không đưa khóa bí mật vào frontend.
+- Không sử dụng tài khoản admin/admin cố định trong mã nguồn.
+- Ngăn người dùng tự thay đổi quyền.
+- Bảo vệ dữ liệu cá nhân học sinh.
+- Mã QR sử dụng mã định danh ngẫu nhiên, không chứa thông tin cá nhân trực tiếp.
+
+XXXIV. LIÊN KẾT CÁC CHỨC NĂNG
+
+- Khi ghi vi phạm, tự động cập nhật điểm trừ thi đua.
+- Khi ghi nhận việc tốt, tự động cộng điểm theo cấu hình.
+- Khi hoàn thành phong trào, cập nhật kết quả thi đua và rèn luyện.
+- Khi chốt tuần, tự động lưu bảng xếp hạng.
+- Khi công bố kết quả, tự động hiển thị lên trang chủ.
+- Khi tạo hội thi, có thể tạo đăng ký, danh sách thí sinh, mã QR, điểm danh và bảng điểm ngay trong hội thi đó.
+- Khi xóa thành viên Đại hội hoặc hội thi, vô hiệu hóa mã QR và cập nhật thống kê.
+- Khi chấm điểm hội thi, tự động tổng hợp kết quả.
+- Khi công bố điểm thi, tự động cập nhật trang tra cứu.
+- Khi cấp giấy chứng nhận, tự động lưu lịch sử.
+- Khi thêm đội viên, tự động cập nhật sĩ số.
+- Khi thay đổi quyền, cập nhật giao diện tài khoản.
+- Không yêu cầu nhập lại dữ liệu đã có trong hệ thống.
+- Không tính trùng điểm từ cùng một bản ghi.
+
+XXXV. YÊU CẦU HOÀN THIỆN VÀ KIỂM THỬ
+
+Tất cả các chức năng phải hoạt động thực tế.
+
+- Không tạo nút bấm giả.
+- Không tạo trang chỉ có giao diện.
+- Không tạo biểu mẫu không lưu được.
+- Không để trang trắng hoặc đường dẫn lỗi.
+- Kiểm tra thao tác thêm, sửa, xóa.
+- Kiểm tra đăng nhập và cấp tài khoản.
+- Kiểm tra phân quyền từng vai trò.
+- Kiểm tra nhập và xuất Excel.
+- Kiểm tra tính điểm thi đua.
+- Kiểm tra chốt tuần.
+- Kiểm tra công bố kết quả.
+- Kiểm tra tạo và quét mã QR.
+- Kiểm tra xóa thành viên Đại hội.
+- Kiểm tra xóa thí sinh hội thi.
+- Kiểm tra mã QR sau khi xóa thành viên.
+- Kiểm tra điểm danh trùng lặp.
+- Kiểm tra lưu trữ và đồng bộ dữ liệu.
+- Kiểm tra giao diện điện thoại.
+- Kiểm tra lỗi build, API và database.
+
+XXXVI. YÊU CẦU TIẾT KIỆM CREDITS
+
+Tôi có ngân sách 280 credits, vì vậy hãy tối ưu quá trình xây dựng website.
+
+- Tái sử dụng component.
+- Tái sử dụng hệ thống biểu mẫu.
+- Tái sử dụng hệ thống bảng dữ liệu.
+- Tái sử dụng hệ thống điểm danh QR cho Đại hội, hội thi, câu lạc bộ và sự kiện.
+- Tái sử dụng hệ thống chấm điểm.
+- Tái sử dụng công cụ nhập và xuất Excel.
+- Không tạo thư viện hoặc mã nguồn dư thừa.
+- Không tạo hình ảnh AI không cần thiết.
+- Không tích hợp dịch vụ trả phí ngoài yêu cầu.
+- Không tạo các chức năng thanh toán, quảng cáo hoặc gói dịch vụ.
+- Không dành quá nhiều credits cho hiệu ứng trang trí.
+- Ưu tiên chức năng ổn định, dễ sử dụng và bảo mật.
+
+Thứ tự ưu tiên triển khai:
+
+1. Cơ sở dữ liệu, đăng nhập, phân quyền, quản lý tài khoản.
+2. Năm học, Chi đội, đội viên.
+3. Vi phạm, thi đua, xếp hạng và công bố kết quả.
+4. Hội thi, chấm điểm và tra cứu kết quả.
+5. Đại hội, quản lý thành viên và điểm danh QR.
+6. Trang chủ, tin tức, thông báo và tài liệu.
+7. Biểu mẫu, khảo sát, bài kiểm tra.
+8. Các chức năng quản lý còn lại.
+
+Hãy trực tiếp xây dựng website hoàn chỉnh, không chỉ đưa ra kế hoạch. Cung cấp cấu hình triển khai Netlify, database migrations và hướng dẫn khởi tạo tài khoản Admin.
+
+Nếu ngân sách không đủ, hãy hoàn thiện các nhóm ưu tiên trước, không tạo giao diện giả cho những chức năng chưa thực hiện. Báo cáo rõ chức năng đã hoạt động, đã kiểm thử và chưa hoàn thành.

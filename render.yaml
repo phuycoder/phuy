@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: liendoi-thcs-haugiang
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node app.cjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.20.0

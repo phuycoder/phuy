@@ -1,0 +1,518 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Primitive Helpers ----------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmailKey(emailKey) {
+      return emailKey is string && emailKey.size() >= 3 && emailKey.size() <= 128 && emailKey.matches('^[a-zA-Z0-9_.@+\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+
+    function authEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function isRootAdmin() {
+      return isSignedIn() && authEmail() == 'huyne1819@gmail.com';
+    }
+
+    function hasStaffLookup() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users_by_email/$(authEmail()));
+    }
+
+    function staffData() {
+      return get(/databases/$(database)/documents/users_by_email/$(authEmail())).data;
+    }
+
+    function isActiveStaff() {
+      return isRootAdmin() || (hasStaffLookup() && staffData().isLocked != true);
+    }
+
+    function isAdmin() {
+      return isRootAdmin() || (
+        hasStaffLookup()
+        && staffData().isLocked != true
+        && (
+          staffData().primaryRoleCode == 'admin'
+          || (staffData().extraRoles is list && 'admin' in staffData().extraRoles)
+        )
+      );
+    }
+
+    function hasRoleCode(roleCode) {
+      return isActiveStaff() && (
+        staffData().primaryRoleCode == roleCode
+        || (staffData().extraRoles is list && roleCode in staffData().extraRoles)
+      );
+    }
+
+    function hasAnyRole(roleList) {
+      return isAdmin() || (
+        isActiveStaff() && (
+          staffData().primaryRoleCode in roleList
+          || (staffData().extraRoles is list && staffData().extraRoles.hasAny(roleList))
+        )
+      );
+    }
+
+    function hasCustomPerm(modKey, action) {
+      return isActiveStaff()
+        && hasStaffLookup()
+        && (staffData().customPermissions is map)
+        && (modKey in staffData().customPermissions)
+        && (staffData().customPermissions[modKey] is list)
+        && (action in staffData().customPermissions[modKey]);
+    }
+
+    function isChiDoiTruongOnly() {
+      return isActiveStaff()
+        && !isAdmin()
+        && staffData().primaryRoleCode == 'chidoitruong'
+        && !(staffData().extraRoles is list && ('giamthi' in staffData().extraRoles || 'admin' in staffData().extraRoles));
+    }
+
+    function isGvcnOnly() {
+      return isActiveStaff()
+        && !isAdmin()
+        && staffData().primaryRoleCode == 'gvcn'
+        && !(staffData().extraRoles is list && ('admin' in staffData().extraRoles));
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // ---------- Validation Blueprints ----------
+    function isValidSuggestion(data) {
+      return data.keys().hasAll(['category', 'senderName', 'senderUnit', 'isAnonymous', 'content', 'assignedTo', 'replyText', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'category', 'senderName', 'senderUnit', 'isAnonymous', 'content', 'assignedTo', 'replyText', 'status', 'createdAt'])
+        && isValidString(data.category, 1, 80)
+        && isValidString(data.senderName, 1, 120)
+        && isValidString(data.senderUnit, 0, 80)
+        && data.isAnonymous is bool
+        && isValidString(data.content, 1, 1500)
+        && isValidString(data.assignedTo, 0, 120)
+        && isValidString(data.replyText, 0, 1500)
+        && data.status == 'Mới tiếp nhận'
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    function isValidWishCreate(data) {
+      return data.keys().hasAll(['congressId', 'senderName', 'senderUnit', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'congressId', 'senderName', 'senderUnit', 'message', 'status', 'createdAt'])
+        && data.congressId is int
+        && isValidString(data.senderName, 1, 120)
+        && isValidString(data.senderUnit, 0, 80)
+        && isValidString(data.message, 1, 500)
+        && data.status == 'Chờ duyệt'
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    function isValidFormResponseCreate(data) {
+      return data.keys().hasAll(['formId', 'shareCode', 'respondentName', 'respondentUnit', 'answers', 'approvalStatus', 'createdAt'])
+        && data.keys().hasOnly(['id', 'formId', 'shareCode', 'respondentName', 'respondentUnit', 'clientFingerprint', 'answers', 'approvalStatus', 'createdAt'])
+        && data.formId is int
+        && isValidString(data.shareCode, 1, 64)
+        && isValidString(data.respondentName, 1, 120)
+        && isValidString(data.respondentUnit, 0, 80)
+        && data.answers is map
+        && data.approvalStatus == 'Đã ghi nhận'
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    function isValidTestAttemptCreate(data) {
+      return data.keys().hasAll(['testId', 'testCode', 'studentCode', 'studentName', 'unitName', 'answers', 'autoScore', 'manualScore', 'totalScore', 'maxScore', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'testId', 'testCode', 'memberId', 'studentCode', 'studentName', 'unitName', 'answers', 'autoScore', 'manualScore', 'totalScore', 'maxScore', 'status', 'createdAt'])
+        && data.testId is int
+        && isValidString(data.testCode, 1, 64)
+        && isValidString(data.studentCode, 0, 40)
+        && isValidString(data.studentName, 1, 120)
+        && isValidString(data.unitName, 0, 80)
+        && data.answers is map
+        && (data.autoScore is int || data.autoScore is float)
+        && data.manualScore == 0
+        && (data.totalScore is int || data.totalScore is float)
+        && (data.maxScore is int || data.maxScore is float)
+        && (data.status == 'Đã chấm' || data.status == 'Chờ chấm tự luận')
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    function isValidContestRegCreate(data) {
+      return data.keys().hasAll(['contestId', 'sbd', 'lookupCode', 'fullName', 'unitName', 'qrToken', 'approvalStatus', 'createdAt'])
+        && data.keys().hasOnly(['id', 'contestId', 'studentCode', 'sbd', 'lookupCode', 'fullName', 'unitName', 'qrToken', 'approvalStatus', 'createdAt'])
+        && data.contestId is int
+        && isValidString(data.sbd, 1, 40)
+        && isValidString(data.lookupCode, 2, 40)
+        && isValidString(data.fullName, 1, 120)
+        && isValidString(data.unitName, 1, 80)
+        && isValidString(data.qrToken, 4, 64)
+        && data.approvalStatus == 'Chờ duyệt'
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    function isValidEventRegCreate(data) {
+      return data.keys().hasAll(['eventId', 'fullName', 'unitName', 'qrToken', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'eventId', 'studentCode', 'fullName', 'unitName', 'qrToken', 'status', 'createdAt'])
+        && data.eventId is int
+        && isValidString(data.fullName, 1, 120)
+        && isValidString(data.unitName, 1, 80)
+        && isValidString(data.qrToken, 4, 64)
+        && data.status == 'Chờ duyệt'
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    function isValidAuditLogCreate(data) {
+      return data.keys().hasAll(['username', 'action', 'module', 'targetId', 'detail', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'username', 'action', 'module', 'targetId', 'detail', 'createdAt'])
+        && isValidString(data.username, 1, 120)
+        && isValidString(data.action, 1, 64)
+        && isValidString(data.module, 1, 64)
+        && isValidString(data.targetId, 0, 128)
+        && isValidString(data.detail, 0, 500)
+        && isValidString(data.createdAt, 10, 64);
+    }
+
+    // ---------- Connectivity Probe ----------
+    match /test/connection {
+      allow get: if request.auth != null || resource == null;
+      allow write: if false;
+    }
+
+    // ---------- Public Portal Snapshot ----------
+    match /public_config/{docId} {
+      allow get: if isValidId(docId) && docId == 'portal';
+      allow write: if isAdmin();
+    }
+
+    // ---------- System Settings & Meta ----------
+    match /system_settings/{settingKey} {
+      allow get, list: if isAdmin() || hasAnyRole(['bgh']) || hasCustomPerm('system_config', 'view');
+      allow create, update, delete: if isValidId(settingKey) && (isAdmin() || hasCustomPerm('system_config', 'edit'));
+    }
+
+    match /system_meta/{metaId} {
+      allow get: if isValidId(metaId) && isActiveStaff();
+      allow create, update: if isValidId(metaId) && isActiveStaff();
+    }
+
+    // ---------- RBAC Roles & Users ----------
+    match /roles/{roleCode} {
+      allow get, list: if isActiveStaff();
+      allow create, update: if isValidId(roleCode) && isAdmin();
+      allow delete: if isValidId(roleCode) && isAdmin() && existing().isSystem != true;
+    }
+
+    match /users/{userId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /users_by_email/{emailKey} {
+      allow get: if isValidEmailKey(emailKey) && (isAdmin() || (isSignedIn() && emailKey == authEmail()));
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidEmailKey(emailKey) && isAdmin();
+    }
+
+    match /login_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId) && isSignedIn()
+        && incoming().keys().hasAll(['email', 'success', 'reason', 'createdAt'])
+        && incoming().keys().hasOnly(['id', 'username', 'email', 'success', 'reason', 'createdAt'])
+        && isValidString(incoming().email, 3, 128)
+        && incoming().email.lower() == authEmail()
+        && incoming().success is bool
+        && isValidString(incoming().reason, 0, 200)
+        && isValidString(incoming().createdAt, 10, 64);
+    }
+
+    // ---------- Core School Organization ----------
+    match /school_years/{yearId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(yearId) && (isAdmin() || hasCustomPerm('school_years', 'edit'));
+    }
+
+    match /school_weeks/{weekId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(weekId) && (isAdmin() || hasAnyRole(['bch_liendoi']) || hasCustomPerm('emulation', 'edit'));
+    }
+
+    match /teams/{teamId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(teamId) && (isAdmin() || hasCustomPerm('teams', 'edit'));
+    }
+
+    match /members/{memberId} {
+      allow get, list: if isAdmin() || (
+        isActiveStaff() && (
+          isGvcnOnly()
+            ? resource.data.teamId == staffData().assignedTeamId
+            : (hasAnyRole(['bgh', 'giamthi', 'bch_liendoi', 'btc']) || hasCustomPerm('members', 'view'))
+        )
+      );
+      allow create, update, delete: if isValidId(memberId) && (isAdmin() || hasCustomPerm('members', 'edit'));
+    }
+
+    // ---------- Violations, Good Deeds, Movements & Emulation ----------
+    match /violation_types/{vtId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(vtId) && (hasAnyRole(['giamthi']) || hasCustomPerm('violations', 'create'));
+    }
+
+    match /violations/{vId} {
+      allow get, list: if isAdmin() || (
+        isActiveStaff() && (
+          isChiDoiTruongOnly()
+            ? (resource.data.scope == 'Tập thể' && resource.data.teamId == staffData().assignedTeamId)
+            : (isGvcnOnly()
+                ? resource.data.teamId == staffData().assignedTeamId
+                : (hasAnyRole(['bgh', 'giamthi', 'bch_liendoi']) || hasCustomPerm('violations', 'view')))
+        )
+      );
+      allow create: if isValidId(vId) && (hasAnyRole(['giamthi']) || hasCustomPerm('violations', 'create'));
+      allow update: if isValidId(vId) && (isAdmin() || (hasRoleCode('giamthi') && existing().recordedByEmail == authEmail()));
+      allow delete: if isValidId(vId) && isAdmin();
+    }
+
+    match /good_deed_categories/{catId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(catId) && (hasAnyRole(['bch_liendoi']) || hasCustomPerm('good_deeds', 'create'));
+    }
+
+    match /good_deeds/{gdId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(gdId) && (hasAnyRole(['bch_liendoi']) || hasCustomPerm('good_deeds', 'create'));
+    }
+
+    match /movements/{mvId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(mvId) && (hasAnyRole(['bch_liendoi']) || hasCustomPerm('good_deeds', 'create'));
+    }
+
+    match /movement_participations/{mpId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(mpId) && (hasAnyRole(['bch_liendoi']) || hasCustomPerm('good_deeds', 'create'));
+    }
+
+    match /emulation_entries/{entryId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(entryId) && (hasAnyRole(['bch_liendoi']) || hasCustomPerm('emulation', 'edit'));
+    }
+
+    match /emulation_publications/{pubId} {
+      allow get, list: if resource.data.status == 'Đã công bố' || isActiveStaff();
+      allow create, update, delete: if isValidId(pubId) && (isAdmin() || hasCustomPerm('emulation', 'publish'));
+    }
+
+    match /specialist_badges/{badgeId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(badgeId) && (hasAnyRole(['bch_liendoi']) || hasCustomPerm('training', 'create'));
+    }
+
+    match /member_training_records/{recId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(recId) && (hasAnyRole(['bch_liendoi']) || hasCustomPerm('training', 'create'));
+    }
+
+    // ---------- Contests, Criteria, Candidates, Lookup & Jury ----------
+    match /contests/{contestId} {
+      allow get, list: if resource.data.isPublic == true || hasAnyRole(['bgh', 'btc', 'bgk']);
+      allow create, update, delete: if isValidId(contestId) && (hasAnyRole(['btc']) || hasCustomPerm('contests', 'edit'));
+    }
+
+    match /contest_criteria/{critId} {
+      allow get, list: if resource.data.isPublic == true || hasAnyRole(['bgh', 'btc', 'bgk']);
+      allow create, update, delete: if isValidId(critId) && (hasAnyRole(['btc']) || hasCustomPerm('contests', 'edit'));
+    }
+
+    match /contest_candidates/{candId} {
+      allow get, list: if hasAnyRole(['bgh', 'btc', 'bgk']) || hasCustomPerm('contests', 'view');
+      allow create, update, delete: if isValidId(candId) && (hasAnyRole(['btc', 'bgk']) || hasCustomPerm('contests', 'edit'));
+    }
+
+    match /contest_lookup/{lookupKey} {
+      allow get: if isValidId(lookupKey) && (resource == null || (resource.data.resultsPublished == true && resource.data.lookupOpen == true));
+      allow list: if hasAnyRole(['bgh', 'btc', 'bgk']);
+      allow create, update, delete: if isValidId(lookupKey) && hasAnyRole(['btc', 'bgk']);
+    }
+
+    match /contest_registrations/{regId} {
+      allow create: if isValidId(regId) && isValidContestRegCreate(incoming());
+      allow get, list, update, delete: if hasAnyRole(['btc']);
+    }
+
+    match /contest_scores/{scoreId} {
+      allow get, list: if hasAnyRole(['bgh', 'btc', 'bgk']);
+      allow create, update, delete: if isValidId(scoreId) && hasAnyRole(['bgk', 'btc']);
+    }
+
+    match /contest_draws/{drawId} {
+      allow get, list: if hasAnyRole(['bgh', 'btc', 'bgk']);
+      allow create, update, delete: if isValidId(drawId) && hasAnyRole(['btc']);
+    }
+
+    // ---------- Congress & Wishes ----------
+    match /congresses/{congressId} {
+      allow get, list: if resource.data.isActive == true || hasAnyRole(['btc', 'bgh']);
+      allow create, update, delete: if isValidId(congressId) && hasAnyRole(['btc']);
+    }
+
+    match /congress_delegates/{delId} {
+      allow get, list: if hasAnyRole(['btc', 'bgh']);
+      allow create, update, delete: if isValidId(delId) && hasAnyRole(['btc']);
+    }
+
+    match /congress_wishes/{wishId} {
+      allow get, list: if resource.data.status == 'Đã duyệt' || hasAnyRole(['btc']);
+      allow create: if isValidId(wishId) && isValidWishCreate(incoming());
+      allow update, delete: if isValidId(wishId) && hasAnyRole(['btc']);
+    }
+
+    // ---------- QR Attendance Engine ----------
+    match /qr_attendance/{attId} {
+      allow get, list: if hasAnyRole(['btc', 'bch_liendoi']);
+      allow create, update, delete: if isValidId(attId) && hasAnyRole(['btc', 'bch_liendoi']);
+    }
+
+    // ---------- Events, Clubs, Duty & Tasks ----------
+    match /events/{eventId} {
+      allow get, list: if resource.data.isPublic == true || hasAnyRole(['btc', 'bgh']);
+      allow create, update, delete: if isValidId(eventId) && hasAnyRole(['btc']);
+    }
+
+    match /event_participants/{partId} {
+      allow create: if isValidId(partId) && isValidEventRegCreate(incoming());
+      allow get, list, update, delete: if hasAnyRole(['btc']);
+    }
+
+    match /clubs/{clubId} {
+      allow get, list: if resource.data.isActive == true || isActiveStaff();
+      allow create, update, delete: if isValidId(clubId) && isAdmin();
+    }
+
+    match /club_members/{cmId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(cmId) && isAdmin();
+    }
+
+    match /duty_schedules/{dutyId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(dutyId) && hasAnyRole(['bch_liendoi']);
+    }
+
+    match /tasks/{taskId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(taskId) && hasAnyRole(['bch_liendoi']);
+    }
+
+    // ---------- CMS, Documents, Media ----------
+    match /posts/{postId} {
+      allow get, list: if resource.data.status == 'Đã công bố' || isAdmin();
+      allow create, update, delete: if isValidId(postId) && isAdmin();
+    }
+
+    match /documents/{docId} {
+      allow get, list: if resource.data.visibility == 'Công khai' || isActiveStaff();
+      allow create, update, delete: if isValidId(docId) && isAdmin();
+    }
+
+    match /media_items/{mediaId} {
+      allow get, list: if resource.data.isPublic == true || isActiveStaff();
+      allow create, update, delete: if isValidId(mediaId) && isAdmin();
+    }
+
+    // ---------- Forms, Surveys & Online Tests ----------
+    match /forms/{formId} {
+      allow get, list: if resource.data.isActive == true || isAdmin();
+      allow create, update, delete: if isValidId(formId) && isAdmin();
+    }
+
+    match /form_responses/{respId} {
+      allow create: if isValidId(respId) && isValidFormResponseCreate(incoming());
+      allow get, list, update, delete: if isAdmin();
+    }
+
+    match /online_tests/{testId} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+
+    match /public_tests/{testCode} {
+      allow get: if isValidId(testCode) && (resource == null || resource.data.isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create, update, delete: if isValidId(testCode) && isAdmin();
+    }
+
+    match /test_attempts/{attemptId} {
+      allow create: if isValidId(attemptId) && isValidTestAttemptCreate(incoming());
+      allow get, list, update, delete: if isAdmin();
+    }
+
+    // ---------- Plans, Certificates, Equipment, Finance, Suggestions, Notifications, Logs, Trash ----------
+    match /plans_reports/{planId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(planId) && isAdmin();
+    }
+
+    match /certificates/{verifyCode} {
+      allow get: if isValidId(verifyCode) && (resource == null || resource.data.verifyCode == verifyCode);
+      allow list: if hasAnyRole(['bgh']);
+      allow create, update, delete: if isValidId(verifyCode) && isAdmin();
+    }
+
+    match /equipment/{eqId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(eqId) && isAdmin();
+    }
+
+    match /finance_entries/{finId} {
+      allow get, list: if isAdmin() || hasAnyRole(['bgh']);
+      allow create, update, delete: if isValidId(finId) && isAdmin();
+    }
+
+    match /suggestions/{sugId} {
+      allow create: if isValidId(sugId) && isValidSuggestion(incoming());
+      allow get, list, update, delete: if isAdmin();
+    }
+
+    match /notifications/{notifId} {
+      allow get, list: if isActiveStaff();
+      allow create, update, delete: if isValidId(notifId) && isAdmin();
+    }
+
+    match /notification_reads/{readId} {
+      allow get, list: if isAdmin() || (isActiveStaff() && resource.data.userEmail == authEmail());
+      allow create, update: if isValidId(readId) && isActiveStaff() && incoming().userEmail == authEmail();
+      allow delete: if isAdmin();
+    }
+
+    match /audit_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId) && isActiveStaff() && isValidAuditLogCreate(incoming());
+    }
+
+    match /trash_items/{trashId} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,41 @@
+HƯỚNG DẪN ĐƯA WEBSITE LÊN MẠNG CHỈ BẰNG KÉO THẢ (KHÔNG CẦN CÀI SERVER / NODE.JS)
+=================================================================================
+
+Hệ thống Liên đội Trường THCS Hậu Giang đã được đóng gói sẵn để tải về và chạy
+trực tiếp trên Firebase (không cần cài đặt Node.js hay cấu hình máy chủ).
+
+Trong dự án bạn tải về đã có sẵn 2 phần để upload trực tiếp:
+  1. Thư mục "web-upload"   -> Dùng để kéo thả vào Netlify Drop trên máy tính
+  2. File "ldthcshg-web.zip" -> Dùng để upload trực tiếp trên điện thoại / DirectAdmin / Cloudflare Pages
+
+---------------------------------------------------------------------------------
+CÁCH 1: KÉO THẢ TRÊN MÁY TÍNH VỚI NETLIFY DROP (ra link ldthcshg.netlify.app)
+---------------------------------------------------------------------------------
+1. Mở https://app.netlify.com/drop
+2. Kéo nguyên thư mục "web-upload" thả vào khung giữa màn hình.
+3. Chờ vài giây -> bấm Sign up / Claim site bằng Google để giữ web miễn phí vĩnh viễn.
+4. Vào Site configuration -> Change site name -> gõ "ldthcshg" -> Save.
+
+---------------------------------------------------------------------------------
+CÁCH 2: UPLOAD FILE ZIP TRÊN ĐIỆN THOẠI HOẶC CLOUDFLARE PAGES (ra link ldthcshg.pages.dev)
+---------------------------------------------------------------------------------
+1. Mở https://dash.cloudflare.com -> đăng nhập bằng Google.
+2. Vào Compute -> Workers & Pages -> Create -> Pages -> Direct Upload (Upload assets).
+3. Đặt tên là "ldthcshg" -> chọn tải lên file "ldthcshg-web.zip" có sẵn trong dự án.
+
+---------------------------------------------------------------------------------
+CÁCH 3: UP LÊN HOSTING DIRECTADMIN CÓ SẴN CỦA BẠN
+---------------------------------------------------------------------------------
+1. Vào DirectAdmin -> File Manager -> mở public_html (hoặc thư mục subdomain ldthcshg).
+2. Upload file "ldthcshg-web.zip" lên rồi bấm Extract (Giải nén).
+3. Vào SSL Certificates bật HTTPS miễn phí (Let's Encrypt) là chạy ngay.
+
+---------------------------------------------------------------------------------
+LƯU Ý 1 LẦN KHI ĐĂNG NHẬP ADMIN GOOGLE Ở TÊN MIỀN MỚI
+---------------------------------------------------------------------------------
+- Học sinh/Phụ huynh xem tin tức, tra cứu điểm thi, xác minh chứng nhận, làm bài
+  kiểm tra trực tuyến: CHẠY NGAY KHÔNG CẦN ĐĂNG NHẬP.
+- Khi Admin (huyne1819@gmail.com) đăng nhập Google trên tên miền mới lần đầu,
+  nếu hiện thông báo tên miền chưa được cấp quyền, bấm ngay đường link
+  "Cài đặt tên miền Firebase" trong khung thông báo -> Authorized domains -> Add domain
+  -> dán tên miền mới của bạn vào là dùng vĩnh viễn.

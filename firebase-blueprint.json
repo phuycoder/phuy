@@ -1,0 +1,533 @@
+{
+  "entities": {
+    "PublicPortalConfig": {
+      "title": "PublicPortalConfig",
+      "description": "Public summary configuration, stats, BCH roster, and honor roll snapshot for the school portal.",
+      "type": "object",
+      "properties": {
+        "settings": { "type": "object" },
+        "currentYear": { "type": "object" },
+        "stats": { "type": "object" },
+        "achievements": { "type": "array" },
+        "bchMembers": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["settings", "stats"]
+    },
+    "SystemSetting": {
+      "title": "SystemSetting",
+      "description": "Key-value internal configuration setting.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_]+$" },
+        "value": { "type": "string", "maxLength": 20000 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["key", "value"]
+    },
+    "RoleDefinition": {
+      "title": "RoleDefinition",
+      "description": "RBAC role definition and module action permission matrix.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "isSystem": { "type": "boolean" },
+        "permissions": { "type": "object" }
+      },
+      "required": ["code", "name", "isSystem", "permissions"]
+    },
+    "InternalUser": {
+      "title": "InternalUser",
+      "description": "Internal school staff or student leader account mapped to Google email and RBAC roles.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 120 },
+        "primaryRoleCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "extraRoles": { "type": "array" },
+        "customPermissions": { "type": "object" },
+        "assignedTeamId": { "type": "integer" },
+        "assignedContestIds": { "type": "array" },
+        "isLocked": { "type": "boolean" },
+        "lastLoginAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "username", "email", "fullName", "primaryRoleCode", "isLocked"]
+    },
+    "SchoolYear": {
+      "title": "SchoolYear",
+      "description": "Academic school year configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "theme": { "type": "string", "maxLength": 300 },
+        "startDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "endDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "isCurrent": { "type": "boolean" },
+        "isArchived": { "type": "boolean" }
+      },
+      "required": ["id", "name", "startDate", "endDate", "isCurrent"]
+    },
+    "SchoolWeek": {
+      "title": "SchoolWeek",
+      "description": "Emulation week within a school year with lock/holiday state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "schoolYearId": { "type": "integer" },
+        "semester": { "type": "integer" },
+        "weekNumber": { "type": "integer" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "isHoliday": { "type": "boolean" },
+        "isLocked": { "type": "boolean" }
+      },
+      "required": ["id", "schoolYearId", "weekNumber", "name"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Chi đội (class unit) in grades 6-9.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "schoolYearId": { "type": "integer" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "grade": { "type": "integer" },
+        "emulationGroup": { "type": "string", "maxLength": 60 },
+        "classType": { "type": "string", "maxLength": 60 },
+        "gvcnName": { "type": "string", "maxLength": 120 },
+        "leaderName": { "type": "string", "maxLength": 120 },
+        "targetSize": { "type": "integer" },
+        "isArchived": { "type": "boolean" }
+      },
+      "required": ["id", "schoolYearId", "name", "grade"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Đội viên (student) record with protected personal details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "schoolYearId": { "type": "integer" },
+        "teamId": { "type": "integer" },
+        "studentCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["Nam", "Nữ"] },
+        "position": { "type": "string", "maxLength": 80 },
+        "joinDate": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "maxLength": 40 },
+        "qrToken": { "type": "string", "minLength": 4, "maxLength": 64 }
+      },
+      "required": ["id", "schoolYearId", "teamId", "studentCode", "fullName", "gender", "status", "qrToken"]
+    },
+    "Violation": {
+      "title": "Violation",
+      "description": "Disciplinary violation record (collective or individual, strictly RBAC-isolated).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "schoolYearId": { "type": "integer" },
+        "weekId": { "type": "integer" },
+        "teamId": { "type": "integer" },
+        "memberId": { "type": "integer" },
+        "violationTypeId": { "type": "integer" },
+        "scope": { "type": "string", "enum": ["Cá nhân", "Tập thể"] },
+        "occurredDate": { "type": "string", "maxLength": 20 },
+        "occurrences": { "type": "integer" },
+        "deductedPoints": { "type": "number" },
+        "note": { "type": "string", "maxLength": 500 },
+        "recordedByUid": { "type": "string", "maxLength": 128 },
+        "isCancelled": { "type": "boolean" }
+      },
+      "required": ["id", "schoolYearId", "weekId", "teamId", "violationTypeId", "scope", "occurredDate", "deductedPoints"]
+    },
+    "EmulationPublication": {
+      "title": "EmulationPublication",
+      "description": "Published collective Chi đội emulation rankings (no individual violations).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "schoolYearId": { "type": "integer" },
+        "scopeType": { "type": "string", "maxLength": 30 },
+        "scopeRef": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "status": { "type": "string", "maxLength": 40 },
+        "rankings": { "type": "array" },
+        "publishedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "title", "status", "rankings"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "News article or announcement for the public portal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "postType": { "type": "string", "enum": ["Tin tức", "Thông báo"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 20000 },
+        "status": { "type": "string", "maxLength": 40 },
+        "isPinned": { "type": "boolean" }
+      },
+      "required": ["id", "postType", "title", "content", "status"]
+    },
+    "Contest": {
+      "title": "Contest",
+      "description": "School Liên đội contest metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 80 },
+        "mode": { "type": "string", "enum": ["Cá nhân", "Tập thể"] },
+        "status": { "type": "string", "maxLength": 40 },
+        "resultsPublished": { "type": "boolean" },
+        "lookupOpen": { "type": "boolean" },
+        "isPublic": { "type": "boolean" }
+      },
+      "required": ["id", "title", "mode", "status"]
+    },
+    "ContestLookupEntry": {
+      "title": "ContestLookupEntry",
+      "description": "Single-candidate public result document keyed by contestId_SBD_lookupCode.",
+      "type": "object",
+      "properties": {
+        "contestId": { "type": "integer" },
+        "contestTitle": { "type": "string", "maxLength": 240 },
+        "sbd": { "type": "string", "maxLength": 40 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "unitName": { "type": "string", "maxLength": 120 },
+        "resultsPublished": { "type": "boolean" },
+        "lookupOpen": { "type": "boolean" }
+      },
+      "required": ["contestId", "sbd", "fullName", "resultsPublished", "lookupOpen"]
+    },
+    "ContestRegistration": {
+      "title": "ContestRegistration",
+      "description": "Public student registration intake for a contest.",
+      "type": "object",
+      "properties": {
+        "contestId": { "type": "integer" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "unitName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "sbd": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "lookupCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "approvalStatus": { "type": "string", "enum": ["Chờ duyệt"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contestId", "fullName", "unitName", "sbd", "lookupCode", "approvalStatus", "createdAt"]
+    },
+    "CongressWish": {
+      "title": "CongressWish",
+      "description": "Public greeting wish for Đại hội Liên đội.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "congressId": { "type": "integer" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderUnit": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Chờ duyệt", "Đã duyệt", "Từ chối"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["congressId", "senderName", "message", "status", "createdAt"]
+    },
+    "FormResponse": {
+      "title": "FormResponse",
+      "description": "Public survey or club registration response.",
+      "type": "object",
+      "properties": {
+        "formId": { "type": "integer" },
+        "shareCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "respondentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "respondentUnit": { "type": "string", "maxLength": 80 },
+        "answers": { "type": "object" },
+        "approvalStatus": { "type": "string", "enum": ["Đã ghi nhận", "Đã duyệt", "Từ chối"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["formId", "shareCode", "respondentName", "answers", "approvalStatus", "createdAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Student online test submission.",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "integer" },
+        "testCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "unitName": { "type": "string", "maxLength": 80 },
+        "answers": { "type": "object" },
+        "autoScore": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["Chờ chấm tự luận", "Đã chấm"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "testCode", "studentName", "answers", "autoScore", "maxScore", "status", "createdAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Issued achievement certificate verifiable by exact QR verifyCode.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "certType": { "type": "string", "maxLength": 80 },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "recipientUnit": { "type": "string", "maxLength": 80 },
+        "achievementTitle": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "issuedDate": { "type": "string", "maxLength": 20 },
+        "verifyCode": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "isRevoked": { "type": "boolean" }
+      },
+      "required": ["id", "recipientName", "achievementTitle", "verifyCode", "isRevoked"]
+    },
+    "Suggestion": {
+      "title": "Suggestion",
+      "description": "Anonymous or named suggestion submitted to the suggestion box.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderUnit": { "type": "string", "maxLength": 80 },
+        "isAnonymous": { "type": "boolean" },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["Mới tiếp nhận"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "senderName", "isAnonymous", "content", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/public_config/{docId}": {
+      "schema": { "$ref": "#/entities/PublicPortalConfig" },
+      "description": "Public portal configuration snapshot doc (portal)."
+    },
+    "/system_settings/{settingKey}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Internal system configuration key-value entries."
+    },
+    "/system_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Initialization sentinel and sequence counters."
+    },
+    "/roles/{roleCode}": {
+      "schema": { "$ref": "#/entities/RoleDefinition" },
+      "description": "RBAC role definitions."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/InternalUser" },
+      "description": "Internal user directory (admin-managed)."
+    },
+    "/users_by_email/{emailKey}": {
+      "schema": { "$ref": "#/entities/InternalUser" },
+      "description": "Per-email RBAC lookup records readable only by the owning verified user or admin."
+    },
+    "/login_logs/{logId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Authentication audit trail."
+    },
+    "/school_years/{yearId}": {
+      "schema": { "$ref": "#/entities/SchoolYear" },
+      "description": "Academic years."
+    },
+    "/school_weeks/{weekId}": {
+      "schema": { "$ref": "#/entities/SchoolWeek" },
+      "description": "Weekly emulation periods."
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Chi đội class units."
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Đội viên student profiles (strictly private to authorized staff)."
+    },
+    "/violation_types/{vtId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Disciplinary violation categories."
+    },
+    "/violations/{vId}": {
+      "schema": { "$ref": "#/entities/Violation" },
+      "description": "Disciplinary violations (individual violations strictly blocked for Chi đội trưởng)."
+    },
+    "/good_deed_categories/{catId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Good deed bonus categories."
+    },
+    "/good_deeds/{gdId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Good deed records."
+    },
+    "/movements/{mvId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "School movements."
+    },
+    "/movement_participations/{mpId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Team movement participations."
+    },
+    "/emulation_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Weekly Sổ đầu bài & manual emulation entries."
+    },
+    "/emulation_publications/{pubId}": {
+      "schema": { "$ref": "#/entities/EmulationPublication" },
+      "description": "Published collective Chi đội rankings."
+    },
+    "/specialist_badges/{badgeId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Specialist training badges."
+    },
+    "/member_training_records/{recId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Student training badge records."
+    },
+    "/contests/{contestId}": {
+      "schema": { "$ref": "#/entities/Contest" },
+      "description": "Contests metadata."
+    },
+    "/contest_criteria/{critId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Contest rubric criteria."
+    },
+    "/contest_candidates/{candId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Internal contest candidate records."
+    },
+    "/contest_lookup/{lookupKey}": {
+      "schema": { "$ref": "#/entities/ContestLookupEntry" },
+      "description": "Single-doc contest result lookup keyed by contestId_SBD_lookupCode."
+    },
+    "/contest_registrations/{regId}": {
+      "schema": { "$ref": "#/entities/ContestRegistration" },
+      "description": "Public contest registration submissions."
+    },
+    "/contest_scores/{scoreId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Jury scoring sheets."
+    },
+    "/contest_draws/{drawId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Draw & bracket results."
+    },
+    "/congresses/{congressId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Đại hội Liên đội records."
+    },
+    "/congress_delegates/{delId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Congress delegates with QR tokens."
+    },
+    "/congress_wishes/{wishId}": {
+      "schema": { "$ref": "#/entities/CongressWish" },
+      "description": "Congress greeting wishes."
+    },
+    "/qr_attendance/{attId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Unified QR attendance check-in records."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "School events."
+    },
+    "/event_participants/{partId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Event registrations and participants."
+    },
+    "/clubs/{clubId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "School clubs."
+    },
+    "/club_members/{cmId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Club member rosters."
+    },
+    "/duty_schedules/{dutyId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Sao đỏ duty schedules."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Assigned BCH tasks."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "News and announcements."
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Document library."
+    },
+    "/media_items/{mediaId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Photo/video gallery."
+    },
+    "/forms/{formId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Surveys and forms."
+    },
+    "/form_responses/{respId}": {
+      "schema": { "$ref": "#/entities/FormResponse" },
+      "description": "Public form submissions."
+    },
+    "/online_tests/{testId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Internal online test definitions with answer keys."
+    },
+    "/public_tests/{testCode}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Public online tests with hashed answer keys only."
+    },
+    "/test_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Student test submissions."
+    },
+    "/plans_reports/{planId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Annual/monthly plans and KPI progress."
+    },
+    "/certificates/{verifyCode}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Certificates keyed by verifyCode for public single-doc QR verification."
+    },
+    "/equipment/{eqId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Team equipment inventory."
+    },
+    "/finance_entries/{finId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Team fund income/expense ledger."
+    },
+    "/suggestions/{sugId}": {
+      "schema": { "$ref": "#/entities/Suggestion" },
+      "description": "Suggestion box intake and admin replies."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Internal staff notifications."
+    },
+    "/notification_reads/{readId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Per-user read receipts."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Immutable admin audit trail."
+    },
+    "/trash_items/{trashId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Soft-deleted records for restore."
+    }
+  }
+}

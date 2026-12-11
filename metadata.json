@@ -1,0 +1,6 @@
+{
+  "name": "Hệ thống Quản lý Liên đội Trường THCS Hậu Giang",
+  "description": "Cổng thông tin điện tử và hệ thống chuyển đổi số công tác Đội, quản lý thi đua, hội thi, Đại hội Liên đội và đội viên Trường THCS Hậu Giang.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
